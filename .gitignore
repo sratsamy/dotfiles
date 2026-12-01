@@ -1,0 +1,9 @@
+.DS_Store
+*.bak-*
+!ccstatusline/settings.json.bak-20261116-131947
+herdr/session.json
+herdr/session-snapshots/
+herdr/*.sock*
+herdr/.plugins.lock
+herdr/release-notes.json
+.zshrc.local

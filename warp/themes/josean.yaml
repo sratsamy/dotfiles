@@ -1,0 +1,24 @@
+name: Josean
+accent: '#47FF9C'
+background: '#011423'
+foreground: '#CBE0F0'
+details: darker
+terminal_colors:
+  normal:
+    black: '#214969'
+    red: '#E52E2E'
+    green: '#44FFB1'
+    yellow: '#FFE073'
+    blue: '#0FC5ED'
+    magenta: '#A277FF'
+    cyan: '#24EAF7'
+    white: '#CBE0F0'
+  bright:
+    black: '#214969'
+    red: '#E52E2E'
+    green: '#44FFB1'
+    yellow: '#FFE073'
+    blue: '#A277FF'
+    magenta: '#A277FF'
+    cyan: '#24EAF7'
+    white: '#CBE0F0'

@@ -1,0 +1,5 @@
+# Pane navigation — vim-style with cmd (replaces default alt-cmd-arrow)
+"pane_group:navigate_left": cmd-h
+"pane_group:navigate_down": cmd-j
+"pane_group:navigate_up": cmd-k
+"pane_group:navigate_right": cmd-l

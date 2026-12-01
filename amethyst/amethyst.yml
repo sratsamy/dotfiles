@@ -1,0 +1,156 @@
+# Amethyst configuration — replaces aerospace/aerospace.toml
+#
+# Read from ~/.config/amethyst/amethyst.yml, which is a symlink to
+# ~/.dotfiles/amethyst (see bootstrap.2026.sh). Amethyst's lookup order is:
+#   1. ~/.amethyst.yml
+#   2. ~/.config/amethyst/amethyst.yml   <- this file
+#   3. ~/.amethyst (JSON)
+#   4. bundled default.amethyst
+# Keys set here OVERRIDE the in-app Preferences UI, so edit this file, not the
+# GUI, then use mod2+z (relaunch) to pick up changes.
+#
+# Defaults reference: /Applications/Amethyst.app/Contents/Resources/default.amethyst
+
+# ── Modifiers ────────────────────────────────────────────────────────
+# Mirrors the AeroSpace muscle memory: mod1 == alt (what AeroSpace called
+# `alt-`), mod2 == alt+shift (`alt-shift-`).
+# NOTE: alt alone is grabbed globally, so alt+<bound letter> no longer types
+# the macOS special character for that letter. Same tradeoff AeroSpace had.
+mod1:
+  - option
+mod2:
+  - option
+  - shift
+
+# ── Layouts ──────────────────────────────────────────────────────────
+# Order matters: the first one is the default, and mod1+space cycles in this
+# order. `accordion` is the custom layout in ./layouts/accordion.js.
+layouts:
+  - accordion
+  - fullscreen
+  - tall
+  - wide
+  - bsp
+  - floating
+
+cycle-layout: {mod: mod1, key: "space"}
+cycle-layout-backward: {mod: mod2, key: "space"}
+
+# Direct layout selection. AeroSpace used alt-comma for accordion and
+# alt-slash for tiles, so those two keep their old keys.
+select-accordion-layout: {mod: mod1, key: ","}
+select-tall-layout: {mod: mod1, key: "/"}
+select-fullscreen-layout: {mod: mod1, key: "d"}
+select-wide-layout: {mod: mod1, key: "s"}
+select-bsp-layout: {mod: mod1, key: "b"}
+select-floating-layout: {mod: mod1, key: "f"}
+# `column` is not in `layouts:` above, but Amethyst still registers a shortcut
+# for every layout it knows about, and its default is alt+f — which would
+# collide with floating. `false` means "no binding" (same trick default.amethyst
+# uses for enable-tiling/disable-tiling).
+select-column-layout: false
+
+# ── Focus / move within a screen ─────────────────────────────────────
+# Amethyst cycles the window list instead of moving directionally, so h/l are
+# prev/next through the accordion stack. j/k are intentionally unbound: a
+# command can only take one binding, so there is no way to alias them to h/l.
+focus-ccw: {mod: mod1, key: "h"}
+focus-cw: {mod: mod1, key: "l"}
+focus-main: {mod: mod1, key: "m"}
+swap-ccw: {mod: mod2, key: "h"}
+swap-cw: {mod: mod2, key: "l"}
+# mod1+enter is left free for the Hammerspoon WezTerm dropdown.
+swap-main: {mod: mod2, key: "enter"}
+
+# ── Sizing ───────────────────────────────────────────────────────────
+# In the accordion layout these adjust the peek padding (see accordion.js);
+# in tall/wide/bsp they resize the main pane.
+shrink-main: {mod: mod1, key: "-"}
+expand-main: {mod: mod1, key: "="}
+increase-main: {mod: mod2, key: ","}
+decrease-main: {mod: mod2, key: "."}
+# Custom layout command 1 — resets accordion padding to 30.
+command1: {mod: mod1, key: "0"}
+
+# ── Screens ──────────────────────────────────────────────────────────
+focus-screen-ccw: {mod: mod1, key: "p"}
+focus-screen-cw: {mod: mod1, key: "n"}
+swap-screen-ccw: {mod: mod2, key: "p"}
+swap-screen-cw: {mod: mod2, key: "n"}
+focus-screen-1: {mod: mod1, key: "w"}
+focus-screen-2: {mod: mod1, key: "e"}
+focus-screen-3: {mod: mod1, key: "r"}
+throw-screen-1: {mod: mod2, key: "w"}
+throw-screen-2: {mod: mod2, key: "e"}
+throw-screen-3: {mod: mod2, key: "r"}
+
+# ── Spaces ───────────────────────────────────────────────────────────
+# Amethyst has no workspaces of its own; it rides on macOS Spaces, and can
+# only THROW a window to space N (there is no focus-space command — use the
+# macOS ctrl+N shortcuts for that). This is the one real downgrade from
+# AeroSpace's 30+ named workspaces.
+throw-space-1: {mod: mod2, key: "1"}
+throw-space-2: {mod: mod2, key: "2"}
+throw-space-3: {mod: mod2, key: "3"}
+throw-space-4: {mod: mod2, key: "4"}
+throw-space-5: {mod: mod2, key: "5"}
+throw-space-6: {mod: mod2, key: "6"}
+throw-space-7: {mod: mod2, key: "7"}
+throw-space-8: {mod: mod2, key: "8"}
+throw-space-9: {mod: mod2, key: "9"}
+throw-space-left: {mod: mod2, key: "left"}
+throw-space-right: {mod: mod2, key: "right"}
+follow-space-thrown-windows: true
+
+# ── Misc commands ────────────────────────────────────────────────────
+toggle-float: {mod: mod1, key: "t"}
+toggle-tiling: {mod: mod2, key: "t"}
+display-current-layout: {mod: mod1, key: "i"}
+reevaluate-windows: {mod: mod1, key: "z"}
+relaunch-amethyst: {mod: mod2, key: "z"}
+toggle-focus-follows-mouse: {mod: mod2, key: "x"}
+
+# ── Gaps ─────────────────────────────────────────────────────────────
+# AeroSpace had inner 10 / outer 10 on every edge.
+window-margins: true
+window-margin-size: 10
+smart-window-margins: false
+screen-padding-top: 10
+screen-padding-bottom: 10
+screen-padding-left: 10
+screen-padding-right: 10
+disable-padding-on-builtin-display: false
+ignore-menu-bar: false
+
+# ── Behavior ─────────────────────────────────────────────────────────
+# AeroSpace's `on-focused-monitor-changed = move-mouse monitor-lazy-center`.
+mouse-follows-focus: true
+focus-follows-mouse: false
+mouse-swaps-windows: true
+mouse-resizes-windows: true
+float-small-windows: true
+small-window-size: 500
+new-windows-to-main: false
+window-resize-step: 5
+window-max-count: 0
+window-minimum-height: 0
+window-minimum-width: 0
+restore-layouts-on-launch: true
+start-with-tiling-disabled: false
+hide-menu-bar-icon: false
+enables-layout-hud: true
+enables-layout-hud-on-space-change: true
+enables-window-count-hud: false
+enables-new-windows-to-main-hud: false
+debug-layout-info: false
+use-canary-build: false
+
+# ── Floating apps ────────────────────────────────────────────────────
+# Bundle IDs listed here are kept out of tiling (blacklist). Candidates from
+# the old AeroSpace notes, uncomment as needed.
+floating-is-blacklist: true
+floating: []
+  # - com.apple.ScreenSharing
+  # - com.logi.ghub.ui
+  # - com.microsoft.autoupdate2
+  # - com.apple.ActivityMonitor

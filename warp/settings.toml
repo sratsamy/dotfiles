@@ -1,0 +1,123 @@
+[appearance]
+
+[appearance.themes]
+system_theme = false
+theme = { custom = { name = "Josean", path = "josean.yaml" } }
+
+[appearance.text]
+notebook_font_size = 14.0
+font_size = 14.0
+font_name = "MesloLGS Nerd Font Mono"
+match_ai_font = true
+ai_font_name = "MesloLGS Nerd Font Mono"
+
+[appearance.vertical_tabs]
+enabled = true
+use_latest_prompt_as_title = false
+show_panel_in_restored_windows = false
+hide_title_bar_search_bar = false
+
+[appearance.window]
+zoom_level = 110
+
+[appearance.icon]
+app_icon = "default"
+
+[appearance.panes]
+should_dim_inactive_panes = true
+
+[terminal]
+osc52_clipboard_access = "write_only"
+
+[terminal.input]
+input_box_type_setting = "universal"
+honor_ps1 = false
+
+[agents]
+cloud_conversation_storage_enabled = true
+
+[agents.warp_agent]
+
+[agents.warp_agent.input]
+nld_in_terminal_enabled = false
+
+[agents.execution_profiles]
+
+[agents.execution_profiles.default]
+apply_code_diffs = "agent_decides"
+ask_user_question = "always_ask"
+autosync_plans_to_warp_drive = true
+command_allowlist = []
+command_denylist = [
+  'bash(\s.*)?',
+  'fish(\s.*)?',
+  'pwsh(\s.*)?',
+  'sh(\s.*)?',
+  'zsh(\s.*)?',
+  'curl(\s.*)?',
+  'eval(\s.*)?',
+  'exec(\s.*)?',
+  'source(\s.*)?',
+  'wget(\s.*)?',
+  'dig(\s.*)?',
+  'nslookup(\s.*)?',
+  'host(\s.*)?',
+  'ssh(\s.*)?',
+  'scp(\s.*)?',
+  'rsync(\s.*)?',
+  'telnet(\s.*)?',
+  'rm(\s.*)?',
+]
+computer_use = "never"
+directory_allowlist = []
+execute_commands = "always_ask"
+mcp_allowlist = []
+mcp_denylist = []
+mcp_permissions = "agent_decides"
+name = "Default"
+read_files = "agent_decides"
+run_agents = "always_ask"
+web_search_enabled = true
+write_to_pty = "always_ask"
+
+[account]
+is_settings_sync_enabled = true
+
+[privacy]
+telemetry_enabled = true
+crash_reporting_enabled = false
+
+[text_editing]
+vim_mode_enabled = true
+
+[session]
+
+[session.new_session_shell_override]
+executable = "/bin/zsh"
+
+[session.working_directory_config]
+advanced_mode = false
+global = { custom_dir = "", mode = "home_dir" }
+new_tab = { custom_dir = "", mode = "previous_dir" }
+new_window = { custom_dir = "", mode = "previous_dir" }
+split_pane = { custom_dir = "", mode = "previous_dir" }
+
+[notifications]
+toast_duration_secs = 8
+
+[notifications.preferences]
+is_agent_task_completed_enabled = true
+is_long_running_enabled = true
+is_needs_attention_enabled = true
+is_password_prompt_enabled = true
+long_running_threshold = 30
+mode = "dismissed"
+play_notification_sound = true
+
+[general]
+new_tab_placement = "after_current_tab"
+
+[warpify]
+
+[warpify.ssh]
+enable_ssh_warpification = false

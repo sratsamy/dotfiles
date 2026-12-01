@@ -1,0 +1,127 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "1",
+        "type": "model",
+        "color": "cyan"
+      },
+      {
+        "id": "2",
+        "type": "separator"
+      },
+      {
+        "id": "3",
+        "type": "context-length",
+        "color": "brightBlack"
+      },
+      {
+        "id": "4",
+        "type": "separator"
+      },
+      {
+        "id": "074d06fb-ab49-463c-bcc4-ed5719f57158",
+        "type": "tokens-output"
+      },
+      {
+        "id": "6",
+        "type": "separator"
+      },
+      {
+        "id": "ee0dae5b-6b24-476a-a24e-5864b7b7979c",
+        "type": "tokens-input"
+      },
+      {
+        "id": "d7e23d5d-1784-4682-91e5-a1c56f762162",
+        "type": "separator"
+      },
+      {
+        "id": "5e074e2c-507a-4487-a161-5a501615ff36",
+        "type": "tokens-cached"
+      },
+      {
+        "id": "6bc63c31-2703-4c64-8dca-a36101770c82",
+        "type": "separator"
+      },
+      {
+        "id": "50cf8bc1-b716-402c-a893-e917a83593f2",
+        "type": "tokens-total"
+      }
+    ],
+    [
+      {
+        "id": "0def1599-07d9-49d0-9d1d-d65dd54ceb8f",
+        "type": "session-cost"
+      },
+      {
+        "id": "67cb6f59-e820-4b5d-82d2-873e13bf285a",
+        "type": "separator"
+      },
+      {
+        "id": "8c027f14-3236-4158-bddf-b42048bf1e77",
+        "type": "session-clock"
+      },
+      {
+        "id": "d87d85a4-2a20-452e-af93-f52cf7932edf",
+        "type": "separator"
+      },
+      {
+        "id": "b7351745-3e28-47ab-b2ca-6f38eeaf42c7",
+        "type": "session-name"
+      },
+      {
+        "id": "682e3850-d585-445a-8a28-f624cb4896ab",
+        "type": "separator"
+      },
+      {
+        "id": "b014f589-d95f-4c57-b14e-2373e1ac5623",
+        "type": "custom-command",
+        "commandPath": "node /Users/sratsamy/.warp-mode/ccstatusline-segment.js",
+        "timeout": 1000,
+        "color": "cyan"
+      }
+    ],
+    [
+      {
+        "id": "29adba86-63ca-4c81-9824-dd95f4cc404e",
+        "type": "git-branch"
+      },
+      {
+        "id": "ed62b881-975f-46eb-8874-bfabd21113b1",
+        "type": "separator"
+      },
+      {
+        "id": "e9097bc2-12a3-445f-9e7f-187fdab67acd",
+        "type": "current-working-dir"
+      },
+      {
+        "id": "f6049523-806b-490e-9afc-b68e28a67fff",
+        "type": "separator"
+      },
+      {
+        "id": "6c818535-c401-4eb0-91b7-e768c7907164",
+        "type": "git-changes"
+      }
+    ]
+  ],
+  "flexMode": "full-minus-40",
+  "compactThreshold": 60,
+  "colorLevel": 2,
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      "\ue0b0"
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
+  }
+}

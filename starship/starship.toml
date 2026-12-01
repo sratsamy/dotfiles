@@ -1,0 +1,49 @@
+add_newline = false
+# with date
+#format = "$directory$git_branch$git_status$cmd_duration$fill$time$line_break$character"
+# without date
+# custom.project = git project name (from remote URL) shown before the
+# branch, so moving between hawaii submodules is obvious in the prompt
+format = "$username$directory${custom.project}$git_branch$git_status$cmd_duration$line_break$character"
+character = { success_symbol = "[❯](purple)", error_symbol = "[❯](red)" }
+cmd_duration.format = "[$duration]($style) "
+right_format = ""
+
+[username]
+show_always = true
+# trailing space separates username from the directory
+format = "[$user]($style) "
+style_user = "blue bold"
+style_root = "red bold"
+
+[hostname]
+ssh_only = false
+format = "[@$hostname]($style) "
+style = "green bold"
+trim_at = "."
+
+# Always show the full path (with ~ for home) — no shortening.
+# truncation_length = 0 disables the "last 3 dirs" default, and
+# truncate_to_repo = false stops it cutting the path at the repo root.
+[directory]
+truncation_length = 0
+truncate_to_repo = false
+
+# Git project name before the branch (port of my touy2.zsh-theme prompt).
+# Uses the origin remote's repo name (".git" stripped); falls back to the
+# repo root directory name when there's no remote. Each submodule has its
+# own remote/root, so cd-ing into one changes the name immediately.
+[custom.project]
+command = 'basename "$(git remote get-url origin 2>/dev/null || git rev-parse --show-toplevel)" .git'
+when = 'git rev-parse --is-inside-work-tree 2>/dev/null'
+style = "yellow bold"
+format = "[$output]($style) "
+shell = ["sh"]
+
+[time]
+style = '#987afb bold'
+disabled = false
+# https://docs.rs/chrono/0.4.7/chrono/format/strftime/index.html
+# %T	00:34:60	Hour-minute-second format. Same to %H:%M:%S.
+# time_format = '%y/%m/%d %T'
+time_format = '%Y/%m/%d %H:%M:%S'
