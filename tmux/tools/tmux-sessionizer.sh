@@ -7,7 +7,10 @@
 # NOTE:
 # Remember to make this file executable
 
-DATADIR=/Volumes/Data
+# Folder that fzf searches. Use /Volumes/Data/code if it exists (home Mac),
+# else ~/code (work Mac).
+CODEDIR=/Volumes/Data/code
+[[ -d "$CODEDIR" ]] || CODEDIR="$HOME/code"
 
 # Check if one argument is being provided
 if [[ $# -eq 1 ]]; then
@@ -16,7 +19,7 @@ if [[ $# -eq 1 ]]; then
 elif [[ $# -eq 0 ]]; then
   # Explicitly specified 0 in case someone decides to pass more than 1 argument
   # Use 'find' to list directories in specified paths and 'fzf' for interactive selection
-  selected=$(find ${DATADIR}/code -mindepth 1 -maxdepth 2 -type d | fzf)
+  selected=$(find "$CODEDIR" -mindepth 1 -maxdepth 2 -type d | fzf)
   # Prime's example below
   # selected=$(find ~/work/builds ~/projects ~/ ~/work ~/personal ~/personal/yt -mindepth 1 -maxdepth 1 -type d | fzf)
 
