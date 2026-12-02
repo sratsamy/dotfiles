@@ -33,7 +33,7 @@ layouts:
   - bsp
   - floating
 
-# alt+/ was "tiles" in AeroSpace. alt+space is left free for other apps.
+# alt+/ was "tiles" in AeroSpace. Do not bind alt+space: Alfred uses it.
 cycle-layout: {mod: mod1, key: "/"}
 cycle-layout-backward: false
 

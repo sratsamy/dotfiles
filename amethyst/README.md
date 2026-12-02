@@ -100,7 +100,8 @@ Both commands must print a line. Then ask the user to press `alt+/`. A
 popup with the layout name must appear in the middle of the screen.
 
 If `alt+/` does nothing, another app (Raycast, Alfred, an input-source
-switcher) uses that shortcut. Change `cycle-layout` in `amethyst.yml`.
+switcher) uses that shortcut. Change `cycle-layout` in `amethyst.yml`. Do not use
+`alt+space`: Alfred uses it.
 
 ### 7. Optional
 
