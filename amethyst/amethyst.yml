@@ -23,7 +23,7 @@ mod2:
   - shift
 
 # ── Layouts ──────────────────────────────────────────────────────────
-# Order matters: the first one is the default, and mod1+space cycles in this
+# Order matters: the first one is the default, and mod1+/ cycles in this
 # order. `accordion` is the custom layout in ./layouts/accordion.js.
 layouts:
   - accordion
@@ -33,13 +33,14 @@ layouts:
   - bsp
   - floating
 
-cycle-layout: {mod: mod1, key: "space"}
-cycle-layout-backward: {mod: mod2, key: "space"}
+# alt+/ was "tiles" in AeroSpace. alt+space is left free for other apps.
+cycle-layout: {mod: mod1, key: "/"}
+cycle-layout-backward: false
 
-# Direct layout selection. AeroSpace used alt-comma for accordion and
-# alt-slash for tiles, so those two keep their old keys.
+# Direct layout selection. AeroSpace used alt-comma for accordion, so it keeps
+# that key. Tall has no key: alt+/ cycles layouts (see above).
 select-accordion-layout: {mod: mod1, key: ","}
-select-tall-layout: {mod: mod1, key: "/"}
+select-tall-layout: false
 select-fullscreen-layout: {mod: mod1, key: "d"}
 select-wide-layout: {mod: mod1, key: "s"}
 select-bsp-layout: {mod: mod1, key: "b"}

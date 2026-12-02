@@ -96,10 +96,10 @@ pgrep -lf Amethyst
 defaults read com.amethyst.Amethyst | grep select-accordion-layout
 ```
 
-Both commands must print a line. Then ask the user to press `alt+space`. A
+Both commands must print a line. Then ask the user to press `alt+/`. A
 popup with the layout name must appear in the middle of the screen.
 
-If `alt+space` does nothing, another app (Raycast, Alfred, an input-source
+If `alt+/` does nothing, another app (Raycast, Alfred, an input-source
 switcher) uses that shortcut. Change `cycle-layout` in `amethyst.yml`.
 
 ### 7. Optional
@@ -134,8 +134,8 @@ top/bottom instead of left/right.
 | `alt+h` / `alt+l` | focus prev / next window in the stack |
 | `alt+shift+h` / `alt+shift+l` | swap focused window prev / next |
 | `alt+m` / `alt+shift+enter` | focus main / promote to main |
-| `alt+space` / `alt+shift+space` | cycle layout forward / backward |
-| `alt+,` `alt+/` `alt+d` `alt+s` `alt+b` `alt+f` | accordion / tall / fullscreen / wide / bsp / floating |
+| `alt+/` | cycle layout (no backward key) |
+| `alt+,` `alt+d` `alt+s` `alt+b` `alt+f` | accordion / fullscreen / wide / bsp / floating (tall: no key, use `alt+/`) |
 | `alt+-` `alt+=` `alt+0` | accordion padding down / up / reset (main pane ratio in tall & wide) |
 | `alt+p` / `alt+n` | focus prev / next screen |
 | `alt+w` `alt+e` `alt+r` | focus screen 1 / 2 / 3 |
