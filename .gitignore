@@ -6,4 +6,5 @@ herdr/session-snapshots/
 herdr/*.sock*
 herdr/.plugins.lock
 herdr/release-notes.json
+herdr/*.log
 .zshrc.local
