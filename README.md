@@ -64,8 +64,19 @@ Use these steps on a Mac where `~/.dotfiles` points at `~/code/dotfiles-latest`.
    below), not in the repo.
 5. On the work laptop, `~/.config/ccstatusline` is a real folder with the Warp Mode
    config. To keep it, remove `ccstatusline` from the `link` list in `bootstrap.sh`
-   before step 6, or skip that link.
-6. Change the links. Either run `bash ~/code/dotfiles/bootstrap.sh`, or only the
+   before step 7, or skip that link.
+6. Copy the local state that git does not track. herdr keeps its sessions and
+   plugin list in `herdr/`, and git ignores those files, so the clone does not
+   have them. Quit herdr first, then run:
+
+   ```sh
+   git -C ~/code/dotfiles-latest status --short --ignored
+   cp -Rn ~/code/dotfiles-latest/herdr/{session.json,session-snapshots,.plugins.lock,release-notes.json} ~/code/dotfiles/herdr/ 2>/dev/null
+   ```
+
+   The `status` command lists every untracked (`??`) and ignored (`!!`) file. Copy
+   any other file there that an app needs.
+7. Change the links. Either run `bash ~/code/dotfiles/bootstrap.sh`, or only the
    link part:
 
    ```sh
@@ -79,9 +90,9 @@ Use these steps on a Mac where `~/.dotfiles` points at `~/code/dotfiles-latest`.
    find ~ ~/.config -maxdepth 2 -type l -exec sh -c 'readlink "$1" | grep -q dotfiles-latest && echo "$1 -> $(readlink "$1")"' _ {} \;
    ```
 
-7. Reload: open a new terminal, run `tmux source-file ~/.tmux.conf`, and press
+8. Reload: open a new terminal, run `tmux source-file ~/.tmux.conf`, and press
    `alt+shift+z` for Amethyst.
-8. Check that nothing still points at the old repo:
+9. Check that nothing still points at the old repo:
 
    ```sh
    grep -rn 'dotfiles-latest' ~/.zshrc ~/.tmux.conf ~/.config/wezterm/ 2>/dev/null
