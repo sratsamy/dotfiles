@@ -71,6 +71,51 @@
       {
         "id": "deb0c0a6-9d28-4606-ab75-0513e2cd9f44",
         "type": "session-clock"
+      },
+      {
+        "id": "5c1e7a52-3f0d-4b8e-9a64-2d7b1c0e8f35",
+        "type": "separator"
+      },
+      {
+        "id": "a93b6d10-7e42-4c5a-b1f8-60d4e2a7c913",
+        "type": "context-percentage",
+        "color": "cyan",
+        "metadata": {
+          "label": "ctx "
+        },
+        "numberFormat": {
+          "style": "whole"
+        }
+      },
+      {
+        "id": "e2b84f07-1a6c-4d93-8c3e-95f0a7d1b246",
+        "type": "separator"
+      },
+      {
+        "id": "7d0c9a35-b4e1-4f28-a6d7-3c18e5f92b60",
+        "type": "session-usage",
+        "color": "cyan",
+        "metadata": {
+          "label": "5h "
+        },
+        "numberFormat": {
+          "style": "whole"
+        }
+      },
+      {
+        "id": "4f6a1b98-c27d-4e05-9b3a-d81e0c7f5a24",
+        "type": "separator"
+      },
+      {
+        "id": "b05e3c71-96fa-4d28-8e1b-2a7c4d90f683",
+        "type": "weekly-usage",
+        "color": "cyan",
+        "metadata": {
+          "label": "7d "
+        },
+        "numberFormat": {
+          "style": "whole"
+        }
       }
     ],
     [
