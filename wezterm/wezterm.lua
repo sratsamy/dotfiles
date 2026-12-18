@@ -45,5 +45,43 @@ config.color_scheme = "Josean"
 -- config.color_scheme = "Builtin Solarized Dark"
 -- config.color_scheme = "Builtin Dark"
 
+-- Windows + WSL. Loaded on Windows by C:\Users\<you>\.wezterm.lua (see README).
+-- Everything above is shared with macOS; this block only changes what differs.
+if wezterm.target_triple:find("windows") then
+  local act = wezterm.action
+
+  -- Open Ubuntu (WSL), starting in the Linux home instead of /mnt/c/Users/...
+  -- Must match a name from `wsl -l -v`.
+  config.default_domain = "WSL:Ubuntu"
+  local wsl_domains = wezterm.default_wsl_domains()
+  for _, dom in ipairs(wsl_domains) do
+    dom.default_cwd = "~"
+  end
+  config.wsl_domains = wsl_domains
+
+  -- Windows renders point sizes larger than macOS
+  config.font_size = 12
+
+  -- "RESIZE" alone removes the title bar and its buttons on Windows. Integrated
+  -- buttons live in the tab bar, so the tab bar has to stay visible.
+  config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
+  config.hide_tab_bar_if_only_one_tab = false
+
+  -- New tabs always start in the WSL home
+  local new_tab_home = act.SpawnCommandInNewTab({ domain = "CurrentPaneDomain", cwd = "~" })
+  wezterm.on("new-tab-button-click", function(window, pane, button)
+    if button == "Left" then
+      window:perform_action(new_tab_home, pane)
+      return false
+    end
+  end)
+
+  -- CMD is the Win key here, and Windows keeps Win+D, so split with Alt instead
+  config.keys = {
+    { key = "d", mods = "ALT", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+    { key = "d", mods = "ALT|SHIFT", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
+    { key = "t", mods = "CTRL|SHIFT", action = new_tab_home },
+  }
+end
 
 return config

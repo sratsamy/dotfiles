@@ -32,10 +32,10 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Created by `pipx` on 2023-05-24 17:35:21
-export PATH="$PATH:/Users/sratsamy/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
 
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/sratsamy/.rd/bin:$PATH"
+export PATH="$HOME/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
 
 #source ~/.oh-my-zsh/plugins/gitstatus/gitstatus.prompt.zsh
@@ -44,7 +44,7 @@ export PATH="/Users/sratsamy/.rd/bin:$PATH"
 # Not using windsurf so removed it
 # export PATH="/Users/sratsamy/.codeium/windsurf/bin:$PATH"
 
-export PATH="/Users/sratsamy/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
 
 alias mp='multipass'
 alias gitfiles='git log --name-only --pretty="" develop..HEAD | sort | uniq'
@@ -53,7 +53,7 @@ alias gbranch="git for-each-ref --sort=-committerdate refs/heads/ --format='%(re
 tmux_sshonizer_agen="$HOME/.dotfiles/tmux/tools/tmux-sshonizer-agen.sh"
 
 # create tmux session based on directory name
-alias tfreedom='$HOME/.dotfiles/tmux/tools/tmux-sessionizer.sh /Users/sratsamy/code/freedom-number/fire-calculator'
+alias tfreedom='$HOME/.dotfiles/tmux/tools/tmux-sessionizer.sh $HOME/code/freedom-number/fire-calculator'
 alias tdir='$HOME/.dotfiles/tmux/tools/tmux-sessionizer.sh'
 alias thawaii='$HOME/.dotfiles/tmux/tools/tmux-sessionizer.sh hawaii'
 
@@ -77,11 +77,13 @@ alias vi='nvim'
 
 
 # starship
-eval "$(starship init zsh)"
+command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # ---- Zoxide (better cd) ----
-eval "$(zoxide init zsh)"
-alias cd="z"
+if command -v zoxide >/dev/null; then
+  eval "$(zoxide init zsh)"
+  alias cd="z"
+fi
 
 # history setup 
 # history setup
@@ -92,8 +94,13 @@ setopt share_history
 setopt hist_expire_dups_first
 setopt hist_ignore_dups
 setopt hist_verify
-source /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# plugin paths: Homebrew (Intel/Apple Silicon) on macOS, apt on Linux/WSL
+for _p in zsh-autosuggestions/zsh-autosuggestions.zsh zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  for _d in /usr/local/share /opt/homebrew/share /usr/share; do
+    [ -f "$_d/$_p" ] && { source "$_d/$_p"; break; }
+  done
+done
+unset _p _d
 
 # completion using arrow keys (based on history)
 bindkey '^[[A' history-search-backward
@@ -101,6 +108,12 @@ bindkey '^[[B' history-search-forward
 
 # Composio CLI
 export PATH="$HOME/.local/bin:$PATH"
+
+# Tell the terminal (WezTerm) the current directory, so new tabs/splits open here.
+# Needed on WSL: without it, new tabs start in the Windows home (/mnt/c/Users/...).
+autoload -Uz add-zsh-hook
+__osc7_cwd() { printf '\e]7;file://%s%s\e\\' "$HOST" "$PWD"; }
+add-zsh-hook precmd __osc7_cwd
 
 # Machine-only settings (work, secrets). Not in the repo.
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local

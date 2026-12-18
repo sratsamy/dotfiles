@@ -12,7 +12,7 @@ changes cannot affect my setup.
 | `zsh/zshrc` | `~/.zshrc` | zsh themes in `zsh/themes/` |
 | `tmux/tmux.conf.sh` | `~/.tmux.conf` | tools in `tmux/tools/`, layouts in `tmux/layouts/` |
 | `colorscheme/active-colorscheme.sh` | (read by tmux) | The `linkarzu_color*` values. A frozen copy, change it here. |
-| `wezterm/` | `~/.config/wezterm` | |
+| `wezterm/` | `~/.config/wezterm` | On Windows, loaded by `%USERPROFILE%\.wezterm.lua` |
 | `starship/starship.toml` | `~/.config/starship.toml` | |
 | `nvim/` | `~/.config/nvim` | |
 | `herdr/` | `~/.config/herdr` | |
@@ -39,6 +39,33 @@ changes cannot affect my setup.
 
 3. Do the manual Amethyst steps: Accessibility permission and "Start at login". See
    `amethyst/README.md`, "Set up on a new Mac", steps 5 to 7.
+
+## Set up Windows (WSL, Ubuntu)
+
+1. Install WezTerm on Windows, and install the MesloLGS Nerd Font Mono font on
+   Windows (WezTerm renders on the Windows side, so the font must be there).
+2. In the Ubuntu (WSL) shell, clone the repo to `~/code/dotfiles` and run
+   `bash ~/code/dotfiles/bootstrap.wsl.sh`. It installs with `apt` (it asks for your
+   sudo password), creates the links, and makes zsh your login shell.
+3. Make `%USERPROFILE%\.wezterm.lua` a loader for the repo config, so Windows and macOS
+   share one `wezterm/wezterm.lua`. Its Windows-only block opens Ubuntu in `~`, sets the
+   font size and window buttons, and uses Alt+d / Alt+Shift+d to split. The loader:
+
+   ```lua
+   local wezterm = require("wezterm")
+   local repo = [[\\wsl.localhost\Ubuntu\home\sratsamy\code\dotfiles\wezterm\wezterm.lua]]
+   local ok, config = pcall(dofile, repo)
+   if ok and type(config) == "table" then
+     wezterm.add_to_config_reload_watch_list(repo)
+     return config
+   end
+   wezterm.log_error("could not load " .. repo .. ": " .. tostring(config))
+   local fallback = wezterm.config_builder()
+   fallback.default_domain = "WSL:Ubuntu"
+   return fallback
+   ```
+
+4. Open a new WezTerm window.
 
 ## Move a Mac from the old fork (`dotfiles-latest`)
 
