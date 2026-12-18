@@ -41,6 +41,7 @@ link nvim                    ~/.config/nvim
 link wezterm                 ~/.config/wezterm
 link herdr                   ~/.config/herdr
 link ccstatusline            ~/.config/ccstatusline
+link rex                     ~/.config/rex
 link amethyst                ~/.config/amethyst
 
 # amethyst window manager (replaces aerospace)
